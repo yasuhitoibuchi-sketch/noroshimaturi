@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>奥能登狼煙の秋祭り - 本物のキリコを見てみて！！</title>
+  <style>
+    /* -----------------------------------------
+       DESIGN SYSTEM & VARIABLES
+       テーマ：迫力のキリコ、夜の黒、灯りのオレンジ、松明の赤
+    ----------------------------------------- */
+    :root {
+      --color-bg-dark: #0a0503;       /* 漆黒の闇夜を表現するベース黒 */
+      --color-bg-card: #160e0b;       /* カード背景：わずかに赤みを入れた黒 */
+      --color-primary: #ff5722;       /* 松明の激しい赤・炎 */
+      --color-secondary: #ff9800;     /* キリコの灯りの幻想的なオレンジ */
+      --color-accent: #ffeb3b;        /* 祭りの熱気・興奮を際立たせる黄色 */
+      --color-text-main: #f5f5f5;     /* メインテキスト */
+      --color-text-sub: #b0bec5;      /* サブテキスト */
+      --font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+    }
+
+    /* -----------------------------------------
+       BASE STYLES
+    ----------------------------------------- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background-color: var(--color-bg-dark);
+      color: var(--color-text-main);
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      vertical-align: middle;
+    }
+
+    section {
+      padding: 80px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      text-align: center;
+      margin-bottom: 50px;
+      position: relative;
+      color: var(--color-secondary);
+      text-shadow: 0 0 10px rgba(255, 152, 0, 0.3);
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+      margin: 15px auto 0;
+      border-radius: 2px;
+    }
+
+    /* -----------------------------------------
+       ANIMATION (Fade-in on scroll simulation)
+    ----------------------------------------- */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade {
+      animation: fadeInUp 1.2s ease forwards;
+    }
+
+    /* -----------------------------------------
+       HEADER & HERO SECTION
+    ----------------------------------------- */
+    header {
+      position: relative;
+      height: 100vh;
+      min-height: 600px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: linear-gradient(rgba(10, 5, 3, 0.4), rgba(10, 5, 3, 0.9)), 
+                        url('https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      z-index: -1;
+      transform: scale(1.05);
+      animation: zoomBackground 20s infinite alternate;
+    }
+
+    @keyframes zoomBackground {
+      from { transform: scale(1); }
+      to { transform: scale(1.1); }
+    }
+
+    .hero-content {
+      padding: 0 20px;
+      z-index: 1;
+    }
+
+    .hero-date {
+      font-size: 1.2rem;
+      background: linear-gradient(45deg, var(--color-primary), var(--color-secondary));
+      color: #fff;
+      padding: 6px 20px;
+      border-radius: 50px;
+      display: inline-block;
+      margin-bottom: 20px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      box-shadow: 0 4px 15px rgba(255, 87, 34, 0.4);
+    }
+
+    .hero-title {
+      font-size: 4rem;
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 20px;
+      color: #fff;
+      text-shadow: 0 0 20px rgba(255, 87, 34, 0.6), 0 0 40px rgba(0,0,0,0.8);
+      letter-spacing: 4px;
+    }
+
+    .hero-catch {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: var(--color-accent);
+      text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+      margin-bottom: 40px;
+    }
+
+    .hero-btn {
+      display: inline-block;
+      padding: 16px 40px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      text-decoration: none;
+      color: #fff;
+      background: linear-gradient(45deg, var(--color-primary), #e64a19);
+      border-radius: 4px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(255, 87, 34, 0.4);
+      border-bottom: 3px solid #b23b17;
+    }
+
+    .hero-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 25px rgba(255, 87, 34, 0.6);
+      background: linear-gradient(45deg, #e64a19, var(--color-primary));
+    }
+
+    /* -----------------------------------------
+       FESTIVAL FEATURES (祭りの特徴)
+    ----------------------------------------- */
+    .features-container {
+      display: grid;
+      grid-template-columns: 1fr 100px 1fr;
+      align-items: center;
+      gap: 40px;
+      margin-top: 40px;
+    }
+
+    .feature-text-block {
+      background: var(--color-bg-card);
+      padding: 40px;
+      border-radius: 8px;
+      border-left: 5px solid var(--color-primary);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .feature-highlight {
+      font-size: 1.4rem;
+      color: var(--color-accent);
+      font-weight: bold;
+      margin-bottom: 15px;
+      line-height: 1.4;
+    }
+
+    .feature-description {
+      color: var(--color-text-sub);
+      font-size: 1.05rem;
+      margin-bottom: 25px;
+    }
+
+    .culture-box {
+      background: rgba(255, 152, 0, 0.05);
+      border: 1px dashed var(--color-secondary);
+      padding: 20px;
+      border-radius: 6px;
+    }
+
+    .culture-title {
+      color: var(--color-secondary);
+      font-weight: bold;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .feature-image-block img {
+      width: 100%;
+      height: 450px;
+      object-fit: cover;
+      border-radius: 8px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.7);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .vs-line {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+    }
+
+    .vs-line .line {
+      width: 2px;
+      flex-grow: 1;
+      background: linear-gradient(to bottom, transparent, var(--color-primary), transparent);
+    }
+
+    /* -----------------------------------------
+       EVENTS & SCHEDULE (出し物・イベント)
+    ----------------------------------------- */
+    .events-section {
+      background: linear-gradient(180deg, var(--color-bg-dark), #120704, var(--color-bg-dark));
+    }
+
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+    }
+
+    .event-card {
+      background-color: var(--color-bg-card);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: 1px solid rgba(255, 87, 34, 0.1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .event-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(255, 87, 34, 0.2);
+      border-color: rgba(255, 87, 34, 0.3);
+    }
+
+    .event-img-wrapper {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+    }
+
+    .event-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .event-card:hover .event-img-wrapper img {
+      transform: scale(1.08);
+    }
+
+    .event-tag {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background-color: rgba(10, 5, 3, 0.85);
+      color: var(--color-accent);
+      padding: 4px 12px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      border-radius: 4px;
+      border: 1px solid var(--color-accent);
+    }
+
+    .event-body {
+      padding: 25px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .event-title {
+      font-size: 1.4rem;
+      font-weight: bold;
+      margin-bottom: 15px;
+      color: #fff;
+    }
+
+    .event-meta {
+      margin-top: auto;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      padding-top: 15px;
+      font-size: 0.9rem;
+    }
+
+    .event-time, .event-place {
+      display: flex;
+      align-items: center;
+      margin-bottom: 5px;
+      color: var(--color-text-sub);
+    }
+
+    .event-meta strong {
+      color: var(--color-secondary);
+      margin-right: 8px;
+      width: 45px;
+      display: inline-block;
+    }
+
+    /* -----------------------------------------
+       ACCESS & INFO (アクセス情報)
+    ----------------------------------------- */
+    .access-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      background: var(--color-bg-card);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .access-info {
+      padding: 50px;
+    }
+
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .info-table tr {
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .info-table tr:last-child {
+      border-bottom: none;
+    }
+
+    .info-table th, .info-table td {
+      padding: 20px 0;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .info-table th {
+      width: 120px;
+      color: var(--color-secondary);
+      font-weight: bold;
+      font-size: 1.05rem;
+    }
+
+    .info-table td {
+      color: var(--color-text-main);
+    }
+
+    .free-badge {
+      display: inline-block;
+      background-color: #2e7d32;
+      color: #fff;
+      padding: 2px 10px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      border-radius: 4px;
+    }
+
+    .access-map-wrapper {
+      position: relative;
+      min-height: 350px;
+      background-image: url('https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=800&q=80');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .map-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(22, 14, 11, 0.7);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .map-center-box {
+      background: rgba(10, 5, 3, 0.9);
+      padding: 25px;
+      border-radius: 6px;
+      border: 1px solid var(--color-primary);
+      max-width: 300px;
+    }
+
+    .map-center-box h4 {
+      color: var(--color-accent);
+      margin-bottom: 8px;
+    }
+
+    /* -----------------------------------------
+       FOOTER
+    ----------------------------------------- */
+    footer {
+      background-color: #050201;
+      padding: 40px 20px;
+      text-align: center;
+      border-top: 1px solid rgba(255, 87, 34, 0.2);
+    }
+
+    .footer-logo {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 10px;
+      letter-spacing: 2px;
+    }
+
+    .footer-logo span {
+      color: var(--color-primary);
+    }
+
+    .footer-sub {
+      color: var(--color-text-sub);
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+
+    .copyright {
+      color: rgba(255,255,255,0.3);
+      font-size: 0.8rem;
+    }
+
+    /* -----------------------------------------
+       RESPONSIVE DESIGN (レスポンシブ対応)
+    ----------------------------------------- */
+    @media (max-width: 992px) {
+      .features-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+      .vs-line {
+        display: none;
+      }
+      .feature-image-block img {
+        height: 350px;
+      }
+      .access-container {
+        grid-template-columns: 1fr;
+      }
+      .access-map-wrapper {
+        min-height: 300px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: 2.5rem;
+      }
+      .hero-catch {
+        font-size: 1.3rem;
+      }
+      .section-title {
+        font-size: 2rem;
+      }
+      .access-info {
+        padding: 30px 20px;
+      }
+      .info-table th, .info-table td {
+        display: block;
+        padding: 10px 0;
+      }
+      .info-table th {
+        padding-bottom: 0;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================
+       HEADER / HERO SECTION
+  ========================================== -->
+  <header>
+    <div class="hero-bg"></div>
+    <div class="hero-content animate-fade">
+      <span class="hero-date">開催期間：令和8年9月21日(月) 〜 22(火)</span>
+      <h1 class="hero-title">奥能登狼煙の秋祭り</h1>
+      <p class="hero-catch">本物のキリコを見てみて！！</p>
+      <a href="#events" class="hero-btn">イベント情報をみる</a>
+    </div>
+  </header>
+
+  <!-- =========================================
+       FESTIVAL FEATURES (祭りの特徴)
+  ========================================== -->
+  <section id="features" class="animate-fade">
+    <h2 class="section-title">祭りの特徴と熱気</h2>
+    <div class="features-container">
+      
+      <div class="feature-text-block">
+        <p class="feature-highlight">
+          夜闇を引き裂く松明の赤、巨大なキリコを照らす幻想的なオレンジ。興奮と血が騒ぐ、圧倒的な迫力の秋祭り。
+        </p>
+        <p class="feature-description">
+          奥能登狼煙の秋祭りは、伝統の「キリコ（巨大な切子灯籠）」が町中を練り歩く、少し荒々しくも美しい祭りです。1年の豊漁を心から祝い、そして来年の豊漁を願って、魂を揺さぶる祭り太鼓の音とともに人々が一体となります。
+        </p>
+        
+        <div class="culture-box">
+          <div class="culture-title">
+            <span>🏮</span> 能登の極上のおもてなし「よばれ」文化
+          </div>
+          <p class="feature-description" style="margin-bottom: 0; font-size: 0.95rem;">
+            この祭りには、訪れた人々を美味しい食事と酒でもてなす「よばれ」と呼ばれる伝統文化が深く根付いています。温かい人の絆と、能登ならではの美食をぜひ肌で体感してください。
+          </p>
+        </div>
+      </div>
+
+      <div class="vs-line">
+        <div class="line"></div>
+      </div>
+
+      <div class="feature-image-block">
+        <img src="https://images.unsplash.com/photo-1542640244-7e672d6cef4e?auto=format&fit=crop&w=800&q=80" alt="日本の伝統的な夜祭りの灯りと熱気">
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================
+       EVENTS & SCHEDULE (出し物・イベント)
+  ========================================== -->
+  <section id="events" class="events-section">
+    <h2 class="section-title">主な出し物・イベント</h2>
+    <div class="events-grid">
+
+      <!-- イベント1 -->
+      <div class="event-card">
+        <div class="event-img-wrapper">
+          <span class="event-tag">体験イベント</span>
+          <img src="https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=600&q=80" alt="キリコ搭乗体験イメージ">
+        </div>
+        <div class="event-body">
+          <h3 class="event-title">キリコ搭乗体験</h3>
+          <p class="feature-description" style="font-size: 0.95rem;">
+            普段は間近で見ることすら貴重な本物の巨大キリコに実際に搭乗できる大チャンス！家族連れや観光客の皆様の最高の思い出に。
+          </p>
+          <div class="event-meta">
+            <div class="event-time"><strong>日時</strong>21日 13:00 〜 15:00</div>
+            <div class="event-place"><strong>場所</strong>道の駅のろし内</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- イベント2 -->
+      <div class="event-card">
+        <div class="event-img-wrapper">
+          <span class="event-tag">伝統芸能</span>
+          <img src="https://images.unsplash.com/photo-1576085898323-218337e3343c?auto=format&fit=crop&w=600&q=80" alt="祭り太鼓披露イメージ">
+        </div>
+        <div class="event-body">
+          <h3 class="event-title">祭り太鼓披露</h3>
+          <p class="feature-description" style="font-size: 0.95rem;">
+            お祭りの興奮を最高潮に引き上げる、地元の打ち手による迫力満点の祭り太鼓。お腹に響く重低音と情熱的なリズムを体感してください。
+          </p>
+          <div class="event-meta">
+            <div class="event-time"><strong>日時</strong>21日 14:00 〜 15:00</div>
+            <div class="event-place"><strong>場所</strong>道の駅のろし内</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- イベント3 -->
+      <div class="event-card">
+        <div class="event-img-wrapper">
+          <span class="event-tag">食文化体験</span>
+          <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=600&q=80" alt="よばれ体験食事イメージ">
+        </div>
+        <div class="event-body">
+          <h3 class="event-title">伝統の「よばれ」体験</h3>
+          <p class="feature-description" style="font-size: 0.95rem;">
+            能登が誇るおもてなし食文化「よばれ」を特別体験。郷土の恵みを味わいながら、地域の人々や他の観光客の皆様との心温まる交流を。
+          </p>
+          <div class="event-meta">
+            <div class="event-time"><strong>日時</strong>21日 12:00 〜 18:00</div>
+            <div class="event-place"><strong>場所</strong>みんなの家内</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================
+       ACCESS & INFORMATION (アクセス情報)
+  ========================================== -->
+  <section id="access">
+    <h2 class="section-title">開催概要・アクセス</h2>
+    <div class="access-container">
+      
+      <div class="access-info">
+        <table class="info-table">
+          <tr>
+            <th>祭り名</th>
+            <td>奥能登狼煙の秋祭り</td>
+          </tr>
+          <tr>
+            <th>開催日時</th>
+            <td>令和8年9月21日 〜 22日</td>
+          </tr>
+          <tr>
+            <th>料金</th>
+            <td><span class="free-badge">料金無料</span> どなたでも自由にご参加いただけます</td>
+          </tr>
+          <tr>
+            <th>ターゲット</th>
+            <td>ご家族連れ・石川県外からの観光客の皆様大歓迎！</td>
+          </tr>
+          <tr>
+            <th>駐車場</th>
+            <td>道の駅のろし内の駐車場をご利用ください</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="access-map-wrapper">
+        <div class="map-overlay">
+          <div class="map-center-box">
+            <h4>【メイン会場】</h4>
+            <p style="font-size: 0.9rem; margin-bottom: 10px; color: var(--color-text-main);">
+              珠洲市狼煙町<br>「道の駅のろし」敷地内
+            </p>
+            <p style="font-size: 0.8rem; color: var(--color-text-sub);">
+              能登半島の最先端に位置する、海と緑に囲まれた美しい会場です。
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================
+       FOOTER
+  ========================================== -->
+  <footer>
+    <div class="footer-logo">奥能登狼煙の<span>秋祭り</span></div>
+    <p class="footer-sub">〜 本物のキリコを見てみて！！ 〜</p>
+    <p class="copyright">&copy; 2026 奥能登狼煙の秋祭り 実行委員会. All Rights Reserved.</p>
+  </footer>
+
+</body>
+</html>
